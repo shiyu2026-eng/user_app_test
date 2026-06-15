@@ -8,7 +8,7 @@ class UsersController < ApplicationController
     def create
         @user = User.new(params.permit(:email_address, :password, :password_confirmation))
 
-        if !@user.password_confirmation
+        if !@user.password_confirmed?
             redirect_to signup_path, alert: "Password and confirmation do not match."
             return
         end

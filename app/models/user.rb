@@ -4,7 +4,7 @@ class User < ApplicationRecord
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
-  def password_confirmation
+  def password_confirmed? 
     @password == @password_confirmation
   end
 end
