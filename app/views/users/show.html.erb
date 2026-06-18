@@ -1,0 +1,6 @@
+<%= tag.h2("ユーザーページ（仮）") %>
+
+<%= tag.h3("ユーザーデータ") %>
+<%= tag.p("あなたのメールアドレスは #{@user.email_address} です") %>
+
+<%= button_to "ログアウト", session_path, method: :delete, class: "btn-danger" %>

@@ -16,6 +16,6 @@ Rails.application.routes.draw do
   root "top#index"
 
   get "signup" => "users#new", as: :signup
-  resources :users, only: %i[ create ], as: :users
+  resources :users, only: %i[ create show ], as: :users
   get "mypage" => "users#show", as: :mypage
 end

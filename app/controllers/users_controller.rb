@@ -19,4 +19,13 @@ class UsersController < ApplicationController
             render :new, status: :unprocessable_entity
         end
     end
+
+    def show
+        user_id = Current.session&.user_id
+        if user_id
+            @user = User.find(user_id)
+        else
+            redirect_to new_session_path
+        end
+    end
 end
